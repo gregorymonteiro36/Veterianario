@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetMacro — Estudo Veterinário & Reconhecimento Macroscópico</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>VetMacro</h1>
+    <p>Base de Estudo Veterinário no GitHub + Análise Macroscópica por Foto</p>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="atlas">Atlas & Estudo</button>
+      <button class="tab-btn" data-tab="analise">Reconhecer por Foto</button>
+      <button class="tab-btn" data-tab="cadastro">Inserir Conteúdo (GitHub)</button>
+      <button class="tab-btn" data-tab="config">Configurações</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ABA 1: ATLAS -->
+    <section id="atlas" class="tab-content active">
+      <div class="toolbar">
+        <input type="text" id="busca" placeholder="Buscar doença, achado macro, exame..." />
+        <select id="filtro-especie">
+          <option value="">Todas as espécies</option>
+          <option value="Canino">Canino</option>
+          <option value="Felino">Felino</option>
+          <option value="Bovino">Bovino</option>
+          <option value="Equino">Equino</option>
+          <option value="Suíno">Suíno</option>
+          <option value="Aves">Aves</option>
+        </select>
+        <button id="btn-recarregar" class="btn-sec">Recarregar Base</button>
+      </div>
+      <div id="lista-doencas" class="grid"></div>
+    </section>
+
+    <!-- ABA 2: RECONHECIMENTO MACRO POR FOTO -->
+    <section id="analise" class="tab-content">
+      <div class="card">
+        <h2>Reconhecimento Macroscópico por Imagem</h2>
+        <p class="aviso">Uso estritamente acadêmico e de apoio ao estudo. Não substitui exame clínico ou histopatológico.</p>
+
+        <div class="form-row">
+          <div>
+            <label>Espécie</label>
+            <select id="foto-especie">
+              <option>Canino</option>
+              <option>Felino</option>
+              <option>Bovino</option>
+              <option>Equino</option>
+              <option>Suíno</option>
+              <option>Aves / Silvestres</option>
+            </select>
+          </div>
+          <div>
+            <label>Órgão / Tecido / Região</label>
+            <input type="text" id="foto-orgao" placeholder="Ex: Pele, fígado, pulmão, mucosa oral..." />
+          </div>
+        </div>
+
+        <label>Foto da Lesão Macroscópica</label>
+        <input type="file" id="foto-input" accept="image/*" />
+        <img id="foto-preview" class="preview hidden" alt="Pré-visualização" />
+
+        <label>Contexto Clínico / Necropsia (opcional)</label>
+        <textarea id="foto-contexto" rows="2" placeholder="Ex: Animal jovem, lesão de evolução rápida, odor fétido..."></textarea>
+
+        <button id="btn-analisar" class="btn-prim">Analisar Lesão Macroscópica</button>
+        <div id="resultado-ia" class="resultado hidden"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: INSERIR CONTEÚDO NO GITHUB -->
+    <section id="cadastro" class="tab-content">
+      <div class="card">
+        <h2>Adicionar Nova Doença ao Repositório GitHub</h2>
+        <form id="form-cadastro">
+          <div class="form-row">
+            <div>
+              <label>Nome da Doença *</label>
+              <input type="text" id="cad-nome" required placeholder="Ex: Cinomose, Dermatofitose..." />
+            </div>
+            <div>
+              <label>Espécie *</label>
+              <select id="cad-especie">
+                <option>Canino</option>
+                <option>Felino</option>
+                <option>Bovino</option>
+                <option>Equino</option>
+                <option>Suíno</option>
+                <option>Aves</option>
+              </select>
+            </div>
+          </div>
+
+          <label>Sistema Afetado *</label>
+          <input type="text" id="cad-sistema" required placeholder="Ex: Tegumentar, Respiratório, Digestório..." />
+
+          <label>Achados Macroscópicos *</label>
+          <textarea id="cad-macro" rows="3" required placeholder="Descreva cor, consistência, bordas, exsudato, distribuição..."></textarea>
+
+          <label>Diagnósticos Diferenciais (separados por vírgula)</label>
+          <input type="text" id="cad-dif" placeholder="Ex: Sarna sarcóptica, Piodermite, Alergia" />
+
+          <label>Exame Confirmatório</label>
+          <input type="text" id="cad-conf" placeholder="Ex: Raspado de pele, Histopatológico, PCR..." />
+
+          <label>Foto Macroscópica de Referência (opcional)</label>
+          <input type="file" id="cad-foto" accept="image/*" />
+
+          <button type="submit" class="btn-prim">Salvar Direto no GitHub</button>
+          <p id="status-cadastro" class="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ABA 4: CONFIGURAÇÕES (SALVAS APENAS NO NAVEGADOR) -->
+    <section id="config" class="tab-content">
+      <div class="card">
+        <h2>Credenciais Locais (Salvas no seu navegador)</h2>
+        <p class="aviso">Suas chaves ficam apenas no <code>localStorage</code> do seu dispositivo e nunca são enviadas ao repositório público.</p>
+
+        <div class="form-row">
+          <div>
+            <label>Usuário do GitHub</label>
+            <input type="text" id="cfg-owner" placeholder="ex: seu-usuario" />
+          </div>
+          <div>
+            <label>Nome do Repositório</label>
+            <input type="text" id="cfg-repo" placeholder="ex: vet-atlas-macro" />
+          </div>
+        </div>
+
+        <label>GitHub Personal Access Token (permissão: Contents Read & Write)</label>
+        <input type="password" id="cfg-gh-token" placeholder="github_pat_..." />
+
+        <label>Chave de API Gemini (para reconhecimento por foto)</label>
+        <input type="password" id="cfg-gemini-key" placeholder="AIza..." />
+
+        <button id="btn-salvar-cfg" class="btn-prim">Salvar Configurações</button>
+        <p id="status-cfg" class="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
