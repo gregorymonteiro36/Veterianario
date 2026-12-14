@@ -1,0 +1,22 @@
+[
+  {
+    "id": "tvt-canino",
+    "nome": "Tumor Venéreo Transmissível (TVT)",
+    "especie": "Canino",
+    "sistema": "Reprodutor / Tegumentar",
+    "achados_macro": "Massa friável, avermelhada, com aspecto de couve-flor, frequentemente ulcerada e com secreção serossanguinolenta em região genital ou extragenital.",
+    "diferenciais": ["Carcinoma de células escamosas", "Linfoma cutâneo", "Mastocitoma", "Histiocitoma"],
+    "confirmacao": "Citologia aspirativa ou por imprint (células redondas com citoplasma vacuolizado claro).",
+    "imagem": ""
+  },
+  {
+    "id": "esporotricose-felina",
+    "nome": "Esporotricose",
+    "especie": "Felino",
+    "sistema": "Tegumentar / Respiratório",
+    "achados_macro": "Úlceras crostosas, nódulos fistulados e exsudativos principalmente em plano nasal ('nariz de palhaço'), orelhas e membros.",
+    "diferenciais": ["Carcinoma espinocelular", "Criptococose", "Leishmaniose", "Abscesso por mordedura"],
+    "confirmacao": "Citologia por imprint (leveduras em formato de charuto) e cultura fúngica.",
+    "imagem": ""
+  }
+]
